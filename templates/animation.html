@@ -4,12 +4,11 @@
 
 {% block content %}
 <div class="split left">
-	<h2 align="center">Enter Text or Use Mic</h2>
+	<h2 align="center">Enter Text</h2>
 	<br>
 		<form action="" method="post" align="left">
 		{% csrf_token %}
-					<input type="text" name="sen" class="mytext" id="speechToText" placeholder="">
-					<button type="button" name="button" class="mic" onclick="record()"><img src="{% static 'mic3.png' %}" height="32px" width="38px" /></button>
+					<input type="text" name="sen" class="mytext" id="speechToText" placeholder="" style="width: 400px;">
 		  			&nbsp&nbsp&nbsp&nbsp
 		  			<input type="submit" name="submit" class="submit">
 
@@ -51,17 +50,6 @@
 
 
 <script>
-	//webkitSpeechRecognition api for speech to text conversion
-	function record(){
-		var recognition = new webkitSpeechRecognition();
-		recognition.lang='en-IN';
-
-		recognition.onresult = function(event){
-			console.log(event)
-			document.getElementById('speechToText').value = event.results[0][0].transcript;
-		}
-		recognition.start();
-	 }
 	function play()
 	{
 		var videoSource = new Array();
