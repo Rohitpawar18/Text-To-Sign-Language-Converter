@@ -8,19 +8,67 @@
 	<br>
 		<form action="" method="post" align="left">
 		{% csrf_token %}
-					<input type="text" name="sen" class="mytext" id="speechToText" placeholder="" style="width: 400px;">
-		  			&nbsp&nbsp&nbsp&nbsp
-		  			<input type="submit" name="submit" class="submit">
-
+			<div style="margin-bottom: 15px;">
+				<label for="language" style="font-weight: bold;">Select Language:</label>&nbsp&nbsp
+				<select name="language" id="language" style="padding: 8px; border-radius: 4px;">
+					<option value="en" selected>English</option>
+					<option value="mr">Marathi (मराठी)</option>
+				</select>
+			</div>
+			<div>
+				<label for="sen" style="font-weight: bold;">Enter Text:</label>&nbsp&nbsp
+				<input type="text" name="sen" class="mytext" id="speechToText" placeholder="" style="width: 400px;">
+				&nbsp&nbsp&nbsp&nbsp
+				<input type="submit" name="submit" class="submit">
+			</div>
 		</form>
 		<br>
+		{% if error %}
+			<div style="color: red; background-color: #ffe0e0; padding: 10px; border-radius: 4px;">
+				<strong>Error:</strong> {{ error }}
+			</div>
+		{% endif %}
+		
+		{% if is_translated %}
+			<!-- Marathi to English Translation Display -->
+			<div style="background-color: #f0f8ff; border-left: 4px solid #2196F3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+				<h3 style="margin-top: 0; color: #1976D2;">📝 Translation Process</h3>
+				
+				<div style="margin-bottom: 10px;">
+					<strong style="color: #666;">Step 1: Original Marathi Text</strong>
+					<div style="background-color: white; padding: 8px; border-radius: 4px; margin-top: 5px; font-size: 16px;">
+						{{ original_text }}
+					</div>
+				</div>
+				
+				<div style="text-align: center; color: #2196F3; font-size: 24px; margin: 10px 0;">↓</div>
+				
+				<div style="margin-bottom: 10px;">
+					<strong style="color: #2196F3;">Step 2: Converted to English</strong>
+					<div style="background-color: #e3f2fd; padding: 8px; border-radius: 4px; margin-top: 5px; font-size: 16px; color: #1565c0; font-weight: bold;">
+						{{ translated_text }}
+					</div>
+				</div>
+				
+				<div style="text-align: center; color: #2196F3; font-size: 24px; margin: 10px 0;">↓</div>
+				
+				<div>
+					<strong style="color: #4CAF50;">Step 3: Processed for Sign Language</strong>
+					<div style="background-color: #f1f8e9; padding: 8px; border-radius: 4px; margin-top: 5px; font-size: 14px;">
+						{{ text }}
+					</div>
+				</div>
+			</div>
+		{% else %}
+			<!-- English Text Display -->
+			<div style="background-color: #f5f5f5; padding: 10px; border-radius: 4px; margin-bottom: 15px;">
+				<strong>Text Entered:</strong> {{ text }}
+			</div>
+		{% endif %}
+		
 		<table cellspacing="20px">
 			<tr>
-				<td class="td">The text that you entered is:</td>
-				<td class="td">{{ text }}</td>
-			</tr>
-			<tr>
-				<td class="td">Key words in sentence:</td>
+				<td class="td"><strong>Key words extracted for Sign Language:</strong></td>
 				<td class="td">
 				<ul class="td" id="list" align="center">
   					{% for word in words %}
@@ -117,5 +165,18 @@
 
 	</script>
 
+
+<!-- Auto-play videos when page loads if keywords exist -->
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		var listItems = document.getElementById("list").getElementsByTagName("li");
+		if (listItems.length > 0) {
+			// Auto-play if there are keywords
+			setTimeout(function() {
+				play();
+			}, 500);
+		}
+	});
+</script>
 
 {% endblock %}
